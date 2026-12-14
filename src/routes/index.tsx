@@ -19,8 +19,14 @@ export const Route = createFileRoute('/')({
 });
 const initial: SceneSettings = { form: 'Orbit', speed: 35, intensity: 65, spread: 40, color: '--particle-lime', paused: false, burst: 0 };
 const palettes = [ ['Lime', '--particle-lime', 'bg-particle-lime'], ['Ice', '--particle-ice', 'bg-particle-ice'], ['Coral', '--particle-coral', 'bg-particle-coral'], ['Lilac', '--particle-lilac', 'bg-particle-lilac'], ['Pearl', '--particle-pearl', 'bg-particle-pearl'] ] as const;
-const descriptions = { Orbit: 'A little gravity. A lot of possibility.', Supernova: 'Every ending is a new beginning.', Vortex: 'A beautiful way to lose control.', Wave: 'Nothing stays still forever.' };
+const descriptions = { Orbit: 'A little gravity. A lot of possibility.', Supernova: 'Every ending is a new beginning.', Vortex: 'A beautiful way to lose control.', Wave: 'Nothing stays still forever.', Galaxy: 'A spiral of distant possibilities.', Helix: 'Two strands. One beautiful twist.' };
 function FormGlyph({ form }: { form: ParticleForm }) {
+  if (form === 'Galaxy') {
+    return <svg viewBox="0 0 120 72" fill="none" className="form-glyph" aria-hidden="true"><ellipse cx="60" cy="36" rx="5" ry="3" />{Array.from({ length: 4 }, (_, arm) => <polyline key={arm} points={Array.from({ length: 60 }, (_, step) => { const r = 3 + step * 0.58; const angle = arm * Math.PI / 2 + r * 0.11; return `${60 + r * Math.cos(angle)},${36 + r * Math.sin(angle) * 0.7}`; }).join(' ')} />)}</svg>;
+  }
+  if (form === 'Helix') {
+    return <svg viewBox="0 0 120 72" fill="none" className="form-glyph" aria-hidden="true">{[0, Math.PI].map(phase => <polyline key={phase} points={Array.from({ length: 100 }, (_, step) => `${60 + Math.sin(step / 99 * Math.PI * 6 + phase) * 19},${6 + step / 99 * 60}`).join(' ')} />)}</svg>;
+  }
   return <svg viewBox="0 0 120 72" fill="none" className="form-glyph" aria-hidden="true">{form === 'Orbit' ? Array.from({ length: 7 }, (_, i) => <ellipse key={i} cx="60" cy="36" rx={30 + i * 2} ry={10 + i * 2} transform={`rotate(-25 60 36)`} />) : form === 'Supernova' ? Array.from({ length: 12 }, (_, i) => <ellipse key={i} cx="60" cy="36" rx="27" ry="12" transform={`rotate(${i * 15} 60 36)`} />) : form === 'Vortex' ? Array.from({ length: 8 }, (_, i) => <ellipse key={i} cx="60" cy={15 + i * 6} rx={10 + i * 3} ry="5" />) : Array.from({ length: 8 }, (_, i) => <path key={i} d={`M20 ${22 + i * 4} Q40 ${5 + i * 4} 60 ${28 + i * 4} T100 ${22 + i * 4}`} />)}</svg>;
 }
 function Index() {

@@ -89,10 +89,12 @@ export default function ParticleScene({ settings, onCanvas }: { settings: SceneS
       uniforms.spread.value = 0.8 + current.spread / 150;
       uniforms.burst.value = pulse;
       controls.update(); renderer.render(scene, camera);
+      container.dataset['sceneReady'] = '1';
+      container.dataset['renderedForm'] = form;
       frame = requestAnimationFrame(animate);
     };
     frame = requestAnimationFrame(animate);
-    return () => { cancelAnimationFrame(frame); observer.disconnect(); controls.dispose(); geometry.dispose(); material.dispose(); dustGeometry.dispose(); dustMaterial.dispose(); renderer.dispose(); renderer.domElement.remove(); onCanvas(null); };
+    return () => { delete container.dataset['sceneReady']; delete container.dataset['renderedForm']; cancelAnimationFrame(frame); observer.disconnect(); controls.dispose(); geometry.dispose(); material.dispose(); dustGeometry.dispose(); dustMaterial.dispose(); renderer.dispose(); renderer.domElement.remove(); onCanvas(null); };
   }, [onCanvas]);
   return <div ref={host} className="particle-canvas" aria-label={`${settings.form} interactive particle sculpture`}>{failed && <div className="scene-fallback">Your browser couldn't open the particle universe. Try enabling hardware acceleration.</div>}</div>;
 }

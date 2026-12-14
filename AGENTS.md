@@ -32,3 +32,4 @@ use the editor.
 ## Application rules
 - Keep particle geometry generation in a browser-safe module and load the Three.js scene lazily behind ClientOnly so server rendering never initializes WebGL.
 - Resolve particle palettes from global semantic CSS tokens so the sculpture and its controls share one source of color truth.
+- The particle wrapper exposes data-scene-ready after drawing and data-rendered-form for the current geometry so browser checks wait for real frames.
