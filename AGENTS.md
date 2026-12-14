@@ -28,3 +28,7 @@ use the editor.
   own key and store it in Secrets.
 - **Secrets.** Lovable manages them. Do not put secret values in the repo.
 <!-- LOVABLE:END -->
+
+## Application rules
+- Keep particle geometry generation in a browser-safe module and load the Three.js scene lazily behind ClientOnly so server rendering never initializes WebGL.
+- Resolve particle palettes from global semantic CSS tokens so the sculpture and its controls share one source of color truth.
